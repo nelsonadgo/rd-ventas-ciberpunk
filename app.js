@@ -469,7 +469,7 @@ function inicializarAnimaciones() {
 }
 
 // =========================================
-// ANIMACIÓN DEL HERO SECTION (CATEGORÍAS)
+// ANIMACIÓN DEL HERO SECTION (CATEGORÍAS) - CORREGIDO
 // =========================================
 function animarHeroSection() {
     const contenedor = document.getElementById('hero-animacion');
@@ -481,23 +481,33 @@ function animarHeroSection() {
         { nombre: "Tecnología", img: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=200&auto=format&fit=crop" }
     ];
 
+    // Limpiamos e inyectamos el HTML
     contenedor.innerHTML = '';
+    let htmlContent = '';
     categoriasDestacadas.forEach(cat => {
-        contenedor.innerHTML += `
+        htmlContent += `
             <div class="hero-card categoria-card" style="cursor: pointer;" title="Ver ${cat.nombre}">
                 <img src="${cat.img}" alt="${cat.nombre}">
                 <p>${cat.nombre}</p>
             </div>
         `;
     });
+    contenedor.innerHTML = htmlContent;
 
+    // Ejecutamos la animación forzando un repintado del DOM (Truco Jedi)
     setTimeout(() => {
         const tarjetasHero = document.querySelectorAll('.hero-card');
+        
+        // Iteramos sobre las tarjetas que acabamos de crear
         tarjetasHero.forEach((tarjeta, index) => {
+            // Calculamos el retraso: 0ms para la 1ra, 300ms para la 2da, 600ms para la 3ra
             const retraso = index * 300; 
-            setTimeout(() => { tarjeta.classList.add('slide-in-visible'); }, retraso);
+            
+            setTimeout(() => { 
+                tarjeta.classList.add('slide-in-visible'); 
+            }, retraso);
         });
-    }, 500); 
+    }, 100); // Un pequeño retraso general para asegurar que el HTML ya está en la pantalla
 }
 
 // =========================================
